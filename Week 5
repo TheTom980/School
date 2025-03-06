@@ -13,7 +13,12 @@ public class AWTExample1 extends Frame{
 	        // adding button into frame    
 	      add(b);
 	      add(b1);
-	  
+
+	          button.addActionListener(new ActionListener() {  
+            public void actionPerformed(ActionEvent e) {  
+                System.out.println("Button Clicked!");  
+            }  
+        })
 	      // frame size 300 width and 300 height    
 	      setSize(400,400);  
 	  
