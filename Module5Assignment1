@@ -1,0 +1,74 @@
+Task 01) The output of the code is printed lines of "..." for however much value "n" has until one after the number which prints "blastoff!"
+
+void countDown(int num) {
+    if (num == 0) {
+        System.out.println("Blastoff!");
+    }
+    else {
+        if (num % 2 == 0) {                    //check the remainder to see if the value is odd or even
+            System.out.println(num);           //prints the number instead of "..."
+        }
+        countDown(num - 1);
+    }
+}
+
+The time complexity of this would be Big O(n) because it is one recursive call for every value of n
+
+
+Task 02) The output of the code is the greatest common divisor for whatever values are selected for x and y.
+
+int gcd(int x, int y) {
+    if (x == y) {                               //checks to see if values are equal if so return x and end
+        return x;
+    }
+    else if (x > y) {
+        return gcd(x - y, y);                   //if either side is greater then the other subtract from the greater and send the value back through until both are equal
+    }
+    else {
+        return gcd(x, y - x);
+    }
+}
+
+Task 03) The time complexity is O(2^n) because "return fib(n – 1) + fib(n – 2);" are two recursive calls which can branch into "n" number of calls potentially
+
+
+Homework 01)
+
+void printHello(int n) {
+    if (n <= 0) {
+        return;                                //if "n" hits 0 end
+    }
+    System.out.println("Hello World");         //prints hello, subtracts one from "n" and calls itself
+    printHello(n - 1);
+}
+
+Homework 02)
+
+int sumsOf7(int n1, int n2) {                  //n1 counts up to n2 and check if that # is divisible by 7
+    if (n1 > n2) {
+        return 0;                              //If n1 becomes greater then n2 return 0 for the second if statement
+    }
+    if (n1 % 7 == 0) {                         //checks if the value of n1 % 7 == 0 if so, save it
+        return n1 + sumsOf7(n1 + 1, n2);
+    }
+    return sumsOf7(n1 + 1, n2);        
+}
+
+Homework 03)
+int binarySearch(int[] a, int target, int low, int high) {
+    if (low > high) {
+        return -1;
+    }
+    int mid = (low + high) / 2;
+
+    if (a[mid] == target) {
+        return mid;
+    }
+    else if (target < arr[mid]) {
+        return binarySearch(a, target, low, mid - 1);
+    }
+    else {
+        return binarySearch(a, target, mid + 1, high);
+    }
+}
+
